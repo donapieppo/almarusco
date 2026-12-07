@@ -22,6 +22,8 @@ gem "prawn"
 gem "prawn-table"
 gem "prawn-svg"
 
+gem "csv"
+
 gem "sprockets-rails"
 # gem "omniauth-rails_csrf_protection"
 
