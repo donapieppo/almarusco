@@ -14,7 +14,7 @@
         <span class="float-end small">(p.i. <%= supplier.pi %>)</span>
       </div>
       <div class="small mt-2 ps-2"><%= supplier.address %></div>
-      <div class="small mt-2 ps-2"><strong>Cer:</strong> <%= supplier.cer_codes.pluck(:name).join(", ") %></div>
+      <div class="small mt-2 ps-2"><strong>EER:</strong> <%= supplier.cer_codes.pluck(:name).join(", ") %></div>
       <% if policy(supplier).edit? %>  
         <div class="float-end">
           <%= link_to_edit "", [:edit, supplier] %>
