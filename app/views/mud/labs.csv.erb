@@ -1,0 +1,5 @@
+<%= CSV.generate_line(["Laboratorio"] + @disposal_types.map { |dt| dt.to_s_complete.squish } + ["Totale"]).html_safe -%>
+<% @labs.each do |lab| -%>
+<% values = @disposal_types.map { |dt| @kgs[lab][dt].round(1) } -%>
+<%= CSV.generate_line([lab.to_s] + values + [values.sum.round(1)]).html_safe -%>
+<% end -%>

@@ -9,7 +9,7 @@
 <table class="table table-bordered text-end">
   <thead>
     <tr class="table-primary">
-      <th>Cer</th>
+      <th>EER</th>
       <td>P. Netto</td>
       <td>Rimanenza</td>
       <td>Totale</td>
@@ -49,5 +49,11 @@
     <% end %>
   </tbody>
 </table>
+
+<div class="my-3 text-center">
+  <%= link_to "Scarica CSV produttori #{@year}", mud_producers_path(y: @year, format: :csv), class: "btn btn-outline-primary" %>
+  <%= link_to "Scarica CSV laboratori #{@year}", mud_labs_path(y: @year, format: :csv), class: "btn btn-outline-primary" %>
+  <%= link_to "Scarica CSV rifiuti #{@year}", mud_disposals_path(y: @year, format: :csv), class: "btn btn-outline-primary" %>
+</div>
 
 <%# render Disposal::BadgeComponent.new(current_user, disposal) %>  

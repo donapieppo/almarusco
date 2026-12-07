@@ -1,0 +1,25 @@
+<%= CSV.generate_line([
+      "Id", "Produttore", "Laboratorio", "Codice EER", "Kg", "Accettato il",
+      "FIR", "Fornitore", "Data ritiro",
+      "Data carico", "Numero carico", "Data scarico", "Numero scarico"
+    ]).html_safe -%>
+<% @disposals.each do |disposal| -%>
+<% picking_document = @picking_documents[[disposal.picking_id, disposal.disposal_type_id]] -%>
+<% legal_upload = disposal.legal_upload -%>
+<% legal_download = picking_document&.legal_download -%>
+<%= CSV.generate_line([
+      disposal.id,
+      (disposal.producer || disposal.user).to_s,
+      disposal.lab.to_s,
+      disposal.disposal_type.cer_code.to_s,
+      disposal.kgs.to_f.round(3),
+      disposal.approved_at,
+      picking_document&.serial_number,
+      disposal.picking&.supplier.to_s,
+      disposal.picking&.date,
+      legal_upload&.date,
+      legal_upload&.number,
+      legal_download&.date,
+      legal_download&.number
+    ]).html_safe -%>
+<% end -%>

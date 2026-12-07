@@ -1,0 +1,5 @@
+<%= CSV.generate_line(["Produttore", "Email"] + @disposal_types.map { |dt| dt.to_s_complete.squish } + ["Totale"]).html_safe -%>
+<% @producers.each do |producer| -%>
+<% values = @disposal_types.map { |dt| @kgs[producer][dt].round(1) } -%>
+<%= CSV.generate_line([producer.to_s, producer.email] + values + [values.sum.round(1)]).html_safe -%>
+<% end -%>

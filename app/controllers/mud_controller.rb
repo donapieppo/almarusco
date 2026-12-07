@@ -1,10 +1,34 @@
 class MudController < ApplicationController
   def show
     authorize :mud
-    @year = params[:y] ? params[:y].to_i : 2026
-    @mud = Mud.new(current_organization, @year)
+    @mud = Mud.new(current_organization, params[:y]&.to_i)
+    @year = @mud.year
     @picked_kgs = @mud.picked_kgs
     @remainders_kgs = @mud.remainders_kgs
     @remainders = @mud.remainders
+  end
+
+  def producers
+    authorize :mud, :show?
+    mud = Mud.new(current_organization, params[:y]&.to_i)
+    @year = mud.year
+    @producers, @disposal_types, @kgs = mud.producers_kgs
+    response.headers["Content-Disposition"] = %(attachment; filename="mud_produttori_#{@year}.csv")
+  end
+
+  def labs
+    authorize :mud, :show?
+    mud = Mud.new(current_organization, params[:y]&.to_i)
+    @year = mud.year
+    @labs, @disposal_types, @kgs = mud.labs_kgs
+    response.headers["Content-Disposition"] = %(attachment; filename="mud_laboratori_#{@year}.csv")
+  end
+
+  def disposals
+    authorize :mud, :show?
+    mud = Mud.new(current_organization, params[:y]&.to_i)
+    @year = mud.year
+    @disposals, @picking_documents = mud.disposals_list
+    response.headers["Content-Disposition"] = %(attachment; filename="mud_rifiuti_#{@year}.csv")
   end
 end
