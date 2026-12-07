@@ -92,6 +92,9 @@ Rails.application.routes.draw do
     resources :compliances
 
     get "mud", to: "mud#show", as: :mud
+    get "mud/producers", to: "mud#producers", as: :mud_producers
+    get "mud/labs", to: "mud#labs", as: :mud_labs
+    get "mud/disposals", to: "mud#disposals", as: :mud_disposals
     get "deposit", to: "deposits#index", as: :deposit
     get "to_legalize", to: "deposits#to_legalize", as: :to_legalize
   end
