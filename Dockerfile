@@ -1,10 +1,10 @@
 # syntax = docker/dockerfile:1
+# check=error=true
 
 ARG RUBY_VERSION=3.4
 
 # BASE
 FROM registry.docker.com/library/ruby:${RUBY_VERSION}-slim AS base
-
 LABEL org.opencontainers.image.authors="Pietro Donatini <pietro.donatini@unibo.it>"
 LABEL org.opencontainers.image.description="Almarusco"
 LABEL org.opencontainers.image.source="https://github.com/donapieppo/almarusco" 
@@ -21,14 +21,16 @@ RUN apt-get update -qq && \
       fonts-jetbrains-mono \
       libjemalloc2 \
       libmariadb3 \
-      libvips && \
+      libvips-dev && \
+    ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
-RUN useradd --create-home --shell /bin/bash rails
+ENV LD_PRELOAD="/usr/local/lib/libjemalloc.so"
 
 # BUILD-BASE
 FROM base AS build-base
 
+# Install packages needed to build gems and node modules
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y \
       build-essential \
@@ -36,10 +38,10 @@ RUN apt-get update -qq && \
       curl \
       default-libmysqlclient-dev \
       git \
-      libyaml-dev \
       node-gyp \
       pkg-config \
       python-is-python3 \
+      libyaml-dev \
       xz-utils && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
