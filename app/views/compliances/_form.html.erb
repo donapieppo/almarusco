@@ -16,7 +16,7 @@
     <% end %>
     <%= f.input :id %>
     <%= f.input :name, as: :string %>
-    <%= f.input :description %>
+    <%= f.input :description, input_html: {rows: 5} %>
     <%= f.input :year %>
     <% if current_user.nuter? %>
       <div data-showhide-target="show">
