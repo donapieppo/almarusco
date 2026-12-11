@@ -6,6 +6,7 @@ class MudController < ApplicationController
     @picked_kgs = @mud.picked_kgs
     @remainders_kgs = @mud.remainders_kgs
     @remainders = @mud.remainders
+    @first_year = current_organization.disposals.where("approved_at IS NOT NULL").select(:approved_at).order(:approved_at).first&.approved_at&.year
   end
 
   def producers

@@ -23,7 +23,10 @@ class Mud
       supplier = picking.supplier
       picking.picking_documents.each do |picking_document|
         cer_code = picking_document.disposal_type.cer_code
-        @picked_kgs[cer_code][supplier] += picking_document.kgs
+        # FIXME
+        if picking_document.kgs
+          @picked_kgs[cer_code][supplier] += picking_document.kgs
+        end
       end
     end
 
